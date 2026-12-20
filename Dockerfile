@@ -11,7 +11,7 @@ ARG TARGETOS
 ARG TARGETARCH
 RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -ldflags="-s -w" -o /out/starlight ./cmd/starlight
 
-FROM alpine:3.24 AS starlight
+FROM alpine:3.25 AS starlight
 
 # Alpine only keeps the latest revision of each package per release branch,
 # so pinned apk versions would break the build on every Alpine update.
